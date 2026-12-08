@@ -1,20 +1,37 @@
 # AI Real Estate Agent · AI 房仲助手
 
-[繁體中文](#繁體中文) · [English](#english)
+**把一個房源連結，變成能拿去看屋、比價和議價的決策筆記。**  
+**Turn a listing into a practical brief for viewing, comparison, and negotiation.**
+
+[繁體中文](#繁體中文) · [English](#english) · [SKILL.md](./skills/ai-real-estate-agent/SKILL.md) · [Download ZIP](https://github.com/EvanCWChang/ai-real-estate-agent/archive/refs/heads/main.zip)
 
 ## 繁體中文
 
-貼上房源連結、刊登截圖或格局圖，讓 Agent 先問會影響選擇的問題，再依你的預算、通勤、格局與屋況比對。支援租屋、中古屋、新成屋，以及屋主的**內部**出租或出售準備。
+一個適用於不同市場的 Agent Skill。支援租屋、中古屋、新成屋，以及屋主的內部出租或出售準備。可以從一個房源、一份截圖，或一組還沒定案的需求開始。
 
-| 你想知道 | Skill 會提供 |
+### 從這裡開始
+
+先[安裝 Skill](#快速使用)，再選一句貼給 Agent：
+
+| 你現在想做什麼 | 可以直接貼的開場 |
 |---|---|
-| 值不值得看？ | 依必須條件初篩，列出符合、可取捨、不符合與資料不足 |
-| 開價合理嗎？ | 近期可比成交或租賃案例、價格區間、資料缺口與總成本 |
-| 能談多少？ | 有證據才提出試探價、目標價及停止線，區分估值與賣方底價 |
-| 住起來如何？ | 相關生活機能、實際路線或待查路線、家具動線與現場查核 |
-| 簽約前還要什麼？ | 依交易類型整理要索取的文件、要問的問題及待專業確認事項 |
+| **找房或比房** | 「幫我比較這兩間。我需要兩房、通勤 35 分鐘內。先問會影響排序的條件，再告訴我哪間值得看。」 |
+| **判斷開價或租金** | 「這個開價合理嗎？請分開列出已成交案例、在售開價、合理區間與證據缺口。」 |
+| **準備看屋** | 「幫我列出最值得先問的五件事，還有到現場要量的家具動線和要查的屋況。」 |
+| **準備議價** | 「依可比資料和我的總預算，整理試探價、目標價與停止線。說明哪些仍待確認。」 |
+| **準備簽約或交屋** | 「依交易類型列出要索取的文件、費用、設備清冊及交屋前要確認的問題。」 |
 
-### 流程示意
+以上是同一個 Skill 的使用情境，可直接用自然語言提出。
+
+### 快速使用
+
+1. 下載或 clone 這個 repo，找到 [`skills/ai-real-estate-agent/`](./skills/ai-real-estate-agent/)。
+2. **Codex**：把整個資料夾複製到專案的 `.agents/skills/` 或個人的 `~/.agents/skills/`，用 `$ai-real-estate-agent` 啟用。 [Codex Skill 指南](https://developers.openai.com/codex/skills)
+3. **Claude Code**：把整個資料夾複製到專案的 `.claude/skills/` 或個人的 `~/.claude/skills/`，可用 `/ai-real-estate-agent` 啟用。 [Claude Code Skill 指南](https://code.claude.com/docs/en/skills)
+4. **其他 LLM 或自訂 Agent**：將 [`SKILL.md`](./skills/ai-real-estate-agent/SKILL.md) 貼到指令欄或新對話，需要表格與範例時一併附上 `references/`。平台有指令與知識檔案欄位時，將主指令和參考檔案分別放入。
+
+<details>
+<summary><strong>查看完整流程圖</strong></summary>
 
 ```mermaid
 flowchart TD
@@ -29,59 +46,58 @@ flowchart TD
     H --> I["取得新資料後更新判斷，準備看屋、議價和簽約查核"]
 ```
 
-### 適用情境
+</details>
 
-| 你的情境 | 可以拿來做什麼 |
+### 希望得到什麼
+
+1. **看屋判斷**　值得約看、先問資料或先跳過，附上主要理由。
+2. **條件比對**　逐項標出符合、可取捨、不符合或資料不足，區分刊登說法、推論和已核對證據。
+3. **價格分析**　分列開價、可比交易、整體成本。有足夠證據時才提出估值與議價情境。
+4. **下一步驟**　列出最值得先問的問題、通勤與周邊機能，以及現場要查驗的格局、尺寸與動線。
+
+### 使用範圍
+
+| 支援 | 不支援 |
 |---|---|
-| **剛開始找房** | 從地區、預算、通勤與居住方式理出必須條件。還沒有房源連結也能開始。 |
-| **比較租屋** | 把租金、管理費、水電、押金和入住費用分開比，整理續租、報修與退租要問的問題。 |
-| **購買中古屋** | 核對格局、實際可用面積與修繕線索。用可比成交判斷開價，準備看屋及議價。 |
-| **購買新成屋** | 查交屋狀態、設備、款項、驗收和保固。若尚未完工，先辨識交易階段及需要另查的資料。 |
-| **屋主準備出售或出租** | 整理供自己使用的比較案例、價格情境、待查事實和看屋問答。 |
+| 房源連結、刊登文字、截圖與格局圖。依 Agent 能力讀取公開資料和圖片；資料讀不到時可手動提供。 | 自動發布房源、產出公開廣告、代聯絡或約看、代出價、簽約與付款。 |
+| 私人房源比較、可比成交分析、議價準備、文件摘要與看屋清單。 | 正式估價、貸款核准、法律或稅務結論、產權與現場查驗。 |
+| 依預算、通勤、格局、無障礙與客觀周邊機能比較。 | 依受保護特徵或其代理指標進行住房篩選；保證即時在售狀態或賣方接受價格。 |
 
-### 支援範圍
+本 repo 提供 Skill 和參考文件，瀏覽與查詢仰賴使用的 Agent。工作流程的完整界線見 [TERMS.md](./TERMS.md)。
 
-- **看得懂的輸入**　房源連結、刊登文字、截圖、格局圖與使用者提供的成交資料。網頁搜尋和圖片讀取依所用 Agent 的能力而定。
-- **一致的比對標準**　多間房用同一套需求判斷，逐項標示符合、可取捨、不符合或資料不足，並分開記錄刊登說法、推論與已核對的證據。
-- **價格與議價分析**　整理可比成交或租約、費用口徑、總成本及價格區間。資料充足才提出試探價、目標價和停止線。
-- **周邊機能與動線**　依通勤、採買、托育或無障礙等需求查路線。格局有尺寸時，可以核對家具擺放與走道；資料不足時提供丈量清單。
-- **看屋與簽約準備**　產出自己使用的問題清單、待索取文件、看屋檢查項目及議價重點。保留所在地的幣別、面積定義與資料口徑。
+### 範例與模板
 
-### 不支援的功能
-
-| 範圍 | 界線 |
-|---|---|
-| **自動對外操作** | 不代發訊息、約看、出價、簽約、付款或承諾交易。 |
-| **公開房源廣告** | 不生成公開刊登、行銷話術或扭曲屋況的圖文。可產出內部事實表。 |
-| **正式專業結論** | 不出具正式估價、貸款核准、法律或稅務結論，也不代替產權及現場查驗。 |
-| **歧視性住房篩選** | 不依受保護特徵或其代理指標篩選住戶或推薦社區。 |
-| **資料保證或即時監控** | 不保證廣告仍在售、賣方會接受某個價格，或所有地區都能查到成交。本 repo 不附資料庫、常駐服務或自動爬蟲。 |
-
-### 快速使用
-
-1. 下載或 clone 這個 repo，找到 [`skills/ai-real-estate-agent/`](./skills/ai-real-estate-agent/)。
-2. **Codex**：把整個資料夾複製到專案的 `.agents/skills/` 或個人的 `~/.agents/skills/`，用 `$ai-real-estate-agent` 啟用。 [Codex Skill 指南](https://developers.openai.com/codex/skills)
-3. **Claude Code**：把整個資料夾複製到專案的 `.claude/skills/` 或個人的 `~/.claude/skills/`，可用 `/ai-real-estate-agent` 啟用。 [Claude Code Skill 指南](https://code.claude.com/docs/en/skills)
-4. **其他 LLM 或自訂 Agent**：將 [`SKILL.md`](./skills/ai-real-estate-agent/SKILL.md) 貼到指令欄或新對話，需要表格與範例時一併附上 `references/`。平台有指令與知識檔案欄位時，將主指令和參考檔案分別放入。
-
-> 幫我比較這兩間房。我每月最多能付 1,800（當地幣別），需要兩房，每週三天通勤。先用選擇題問還缺什麼，再列出值得約看的理由、價格差異與要問仲介的問題。
-
-不用事先填表。想從自己的條件開始時，可複製[需求與輸出模板](./skills/ai-real-estate-agent/references/templates.md)。沒有瀏覽工具或刊登讀不到時，貼上文字、截圖或可比成交資料也能開始。這個 repo 只提供文件，沒有後端、API 金鑰或自動爬取程式。
-
-### 範例與使用邊界
-
-1. **可比成交**　[中古屋估價與議價試跑](./skills/ai-real-estate-agent/references/example-cma.md)。
-2. **三種情境**　以上案例加上[租屋與新成屋試跑](./skills/ai-real-estate-agent/references/example-workflows.md)，全部使用虛構資料。
-3. **使用邊界**　Skill 做資訊整理與私人決策準備。公開房源廣告、歧視性住房篩選、正式估價、貸款核定及法律稅務結論都超出工作流程。詳見 [TERMS.md](./TERMS.md)。
-4. **授權貢獻**　程式碼與結構採 [MIT](./LICENSE)，文件採 [CC BY 4.0](./LICENSE-DOCS.md)。歡迎閱讀[貢獻指南](./CONTRIBUTING.md)。
+- [需求與比較模板](./skills/ai-real-estate-agent/references/templates.md)
+- [中古屋估價與議價試跑](./skills/ai-real-estate-agent/references/example-cma.md)
+- [租屋與新成屋試跑](./skills/ai-real-estate-agent/references/example-workflows.md)
 
 ## English
 
-Share a listing URL, screenshot, or floor plan. The agent asks the questions that change the outcome, then compares the property against your budget, commute, layout, and condition requirements. It supports rentals, resale homes, newly completed homes, and private preparation for owners who plan to sell or rent out a property.
+One agent skill for rental searches, resale and newly completed homes, and private preparation for owners. Start with a listing, screenshots, or a search you have yet to define.
 
-**What you get:** a fit verdict grounded in the available evidence, comparable sales or rentals, a defensible price range when data supports it, negotiation scenarios, neighborhood and commute notes, and a viewing or pre-signing checklist. If evidence is missing, the agent tells you what to ask for next.
+### Start here
 
-### How it works
+[Install the skill](#quick-start), then pick a prompt:
+
+| I want to… | Try asking |
+|---|---|
+| **Search or compare homes** | “Compare these two homes. I need two bedrooms and a commute under 35 minutes. Ask what would change the ranking, then tell me which one to view.” |
+| **Assess a price or rent** | “Is this price reasonable? Separate closed transactions from asking prices, then show the supported range and what’s missing.” |
+| **Prepare for a viewing** | “Give me the five questions to ask first, plus the layout measurements and condition checks for the visit.” |
+| **Prepare to negotiate** | “Use the comparables and my total budget to suggest an opening offer, a target, and a walk-away ceiling. Flag what needs verification.” |
+| **Prepare to sign or take possession** | “List the documents, costs, inventory, and handover questions for this type of transaction.” |
+
+Each prompt uses the same skill. Ask in plain language.
+
+### Quick start
+
+1. Download or clone the repo and locate [`skills/ai-real-estate-agent/`](./skills/ai-real-estate-agent/).
+2. **Codex:** copy the whole folder into the project's `.agents/skills/` or your `~/.agents/skills/`. Invoke `$ai-real-estate-agent`. [Codex skill guide](https://developers.openai.com/codex/skills)
+3. **Claude Code:** copy it into the project's `.claude/skills/` or your `~/.claude/skills/`. Invoke `/ai-real-estate-agent`. [Claude Code skill guide](https://code.claude.com/docs/en/skills)
+4. **Other LLMs or custom agents:** paste [`SKILL.md`](./skills/ai-real-estate-agent/SKILL.md) into the instructions or conversation. Attach the reference files as needed. If the runtime has no browser, paste listing text, screenshots, or comparable data.
+
+<details>
+<summary><strong>See the full workflow</strong></summary>
 
 ```mermaid
 flowchart TD
@@ -96,41 +112,31 @@ flowchart TD
     H --> I["Refresh as evidence arrives; prepare viewing and negotiation checks"]
 ```
 
-### When to use it
+</details>
 
-| Situation | What the skill helps you do |
+### What you get
+
+1. **A viewing verdict** — Worth viewing, ask first, or skip, with the main reasons.
+2. **A fit check** — Requirements marked meets, trade-off, fails, or unknown, with reported claims, inferences, and verified evidence distinguished.
+3. **A price brief** — Asking price, comparables, and total costs shown separately. Indicative price ranges and negotiation scenarios depend on the quality of the evidence.
+4. **Next actions** — Questions to ask, commute and neighborhood findings, and what to measure or inspect in person.
+
+### Scope
+
+| Supported | Out of scope |
 |---|---|
-| **Starting a search** | Turn your location, budget, commute, and living needs into a shortlist of requirements. You can start without a listing. |
-| **Comparing rentals** | Break down rent, recurring fees, utilities, refundable deposits, and move-in costs. Prepare questions about repairs, renewal, and move-out. |
-| **Buying a resale home** | Review usable area, layout, and potential repairs, then use comparable sales to assess the ask and prepare for a viewing. |
-| **Buying a newly completed home** | Check handover, inclusions, payments, inspection, and warranties. If construction is ongoing, establish the transaction stage before comparing. |
-| **Preparing to sell or rent out a home** | Build a private comparison, pricing scenarios, and a fact checklist for the owner. |
+| Listing URLs, pasted text, screenshots, and plans. Web and image access depends on your agent; you can provide evidence manually. | Public listing ads, outreach, viewing bookings, submitting offers, signatures, or payments. |
+| Private comparisons, comparable-market analysis, negotiation preparation, document summaries, and viewing checklists. | Certified appraisals, loan approvals, legal or tax conclusions, title verification, or physical inspections. |
+| Objective criteria such as budget, commute, layout, accessibility, and amenities. | Discriminatory housing screening or steering; guaranteed live availability or seller acceptance. |
 
-### Supported
+This repo ships the skill and reference files. Lookups depend on the agent you use. Read [TERMS.md](./TERMS.md) for the full workflow boundaries.
 
-- **Inputs:** listing URLs, text, screenshots, floor plans, and user-supplied comparable records. Web access and image interpretation depend on your agent.
-- **Consistent comparisons:** applies the same criteria across listings and marks each as meets, trade-off, fails, or unknown. Distinguishes reported claims, inferences, and verified evidence.
-- **Pricing and negotiation preparation:** compares transactions, normalizes cost inputs where supported, and estimates ranges. Opening, target, and walk-away prices require sufficient evidence.
-- **Neighborhood and layout checks:** evaluates routes and amenities based on the user's priorities. Uses dimensions to test furniture fit and access where available, and asks for measurements when they are missing.
-- **Viewing and pre-signing preparation:** prepares private questions, document requests, viewing checklists, and negotiation points using the property's local currency and measurement conventions.
+### Examples and templates
 
-### Not supported
+- [Buyer or renter intake and comparison template](./skills/ai-real-estate-agent/references/templates.md)
+- [Resale pricing and negotiation example](./skills/ai-real-estate-agent/references/example-cma.md)
+- [Rental and newly completed home examples](./skills/ai-real-estate-agent/references/example-workflows.md)
 
-| Area | Boundary |
-|---|---|
-| **External transaction actions** | The skill leaves outreach, viewing bookings, formal offers, signatures, payments, and commitments to the user. |
-| **Public listing marketing** | Public-facing listings, ads, marketing scripts, and misleading property edits are out of scope. The skill can organize a private fact sheet. |
-| **Formal professional determinations** | Certified appraisals, loan approvals, legal or tax conclusions, title verification, and physical inspections require appropriate independent verification. |
-| **Discriminatory housing screening** | The skill declines screening or neighborhood steering based on protected traits or proxies. |
-| **Guaranteed data or live monitoring** | Listing availability, access to closed transactions, and seller acceptance are uncertain. This repository ships documentation and includes no database, hosted service, or scraper. |
+---
 
-### Quick start
-
-1. Download or clone the repo and locate [`skills/ai-real-estate-agent/`](./skills/ai-real-estate-agent/).
-2. **Codex:** copy the whole folder into the project's `.agents/skills/` or your `~/.agents/skills/`. Invoke `$ai-real-estate-agent`. [Codex skill guide](https://developers.openai.com/codex/skills)
-3. **Claude Code:** copy it into the project's `.claude/skills/` or your `~/.claude/skills/`. Invoke `/ai-real-estate-agent`. [Claude Code skill guide](https://code.claude.com/docs/en/skills)
-4. **Other LLMs or custom agents:** paste [`SKILL.md`](./skills/ai-real-estate-agent/SKILL.md) into the instructions or conversation. Attach the reference files as needed. If the runtime has no browser, paste listing text, screenshots, or comparable data.
-
-> Compare these two rentals. I can spend at most 1,800 a month in local currency, need two bedrooms, and commute three days a week. Ask me the most important missing questions first.
-
-Start with the [intake and report templates](./skills/ai-real-estate-agent/references/templates.md), the [resale CMA](./skills/ai-real-estate-agent/references/example-cma.md), or the [rental and newly completed home examples](./skills/ai-real-estate-agent/references/example-workflows.md). All example data is synthetic. The workflow supports private analysis and preparation. See [Terms](./TERMS.md), the [MIT code license](./LICENSE), the [CC BY 4.0 documentation notice](./LICENSE-DOCS.md), and the [contribution guide](./CONTRIBUTING.md).
+[貢獻指南 / Contributing](./CONTRIBUTING.md) · [MIT Code License](./LICENSE) · [CC BY 4.0 Documentation](./LICENSE-DOCS.md)
