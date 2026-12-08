@@ -59,11 +59,17 @@ flowchart TD
 
 ### 五、使用範圍
 
-| 支援 | 不支援 |
-|---|---|
-| 房源連結、刊登文字、截圖與格局圖。依 Agent 能力讀取公開資料和圖片；資料讀不到時可手動提供。 | 自動發布房源、產出公開廣告、代聯絡或約看、代出價、簽約與付款。 |
-| 私人房源比較、可比成交分析、議價準備、文件摘要與看屋清單。 | 正式估價、貸款核准、法律或稅務結論、產權與現場查驗。 |
-| 依預算、通勤、格局、無障礙與客觀周邊機能比較。 | 依受保護特徵或其代理指標進行住房篩選；保證即時在售狀態或賣方接受價格。 |
+#### 支援項目
+
+- **房源資料**：可提供房源連結、刊登文字、截圖或格局圖。網頁與圖像讀取取決於 Agent 的工具；無法讀取時，可手動貼上資料。
+- **比較準備**：提供私人房源比較、可比成交分析、議價準備、文件摘要與看屋清單。
+- **客觀條件**：依預算、通勤、格局、無障礙與周邊機能比對房源。
+
+#### 不支援項目
+
+- **對外操作**：不代寫或發布公開房源廣告，也不代聯絡、約看、出價、簽約或付款。
+- **正式查核**：不出具正式估價、貸款核准、法律或稅務結論，也不代做產權或現場查驗。
+- **篩選與保證**：不依受保護特徵或其代理指標篩選住戶或推薦社區，不保證房源仍在售或賣方接受出價。
 
 本 repo 提供 Skill 和參考文件，瀏覽與查詢仰賴使用的 Agent。工作流程的完整界線見 [TERMS.md](./TERMS.md)。
 
@@ -127,11 +133,17 @@ flowchart TD
 
 ### 5. Feature scope
 
-| Supported | Out of scope |
-|---|---|
-| Listing URLs, pasted text, screenshots, and plans. Web and image access depends on your agent; you can provide evidence manually. | Public listing ads, outreach, viewing bookings, submitting offers, signatures, or payments. |
-| Private comparisons, comparable-market analysis, negotiation preparation, document summaries, and viewing checklists. | Certified appraisals, loan approvals, legal or tax conclusions, title verification, or physical inspections. |
-| Objective criteria such as budget, commute, layout, accessibility, and amenities. | Discriminatory housing screening or steering; guaranteed live availability or seller acceptance. |
+#### Supported features
+
+- **Listing inputs:** Supply listing URLs, text, screenshots, or floor plans. Web and image access depends on your agent; you can provide the evidence manually when needed.
+- **Research and preparation:** Get private listing comparisons, comparable-market analysis, negotiation preparation, document summaries, and viewing checklists.
+- **Objective criteria:** Compare properties by budget, commute, layout, accessibility, and local amenities.
+
+#### Unsupported features
+
+- **External actions:** The skill does not write or publish public listing ads, contact third parties, book viewings, submit offers, sign agreements, or make payments.
+- **Formal determinations:** It does not provide certified appraisals, loan approvals, legal or tax conclusions, title verification, or physical inspections.
+- **Screening and guarantees:** It does not screen or steer based on protected traits or proxies, or guarantee current listing availability or seller acceptance.
 
 This repo ships the skill and reference files. Lookups depend on the agent you use. Read [TERMS.md](./TERMS.md) for the full workflow boundaries.
 
